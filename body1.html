@@ -1,0 +1,313 @@
+<div class="stage-head">
+<div class="eyebrow-c">FrotaCheck • Bio Instinto</div>
+<h1>Simulador do app mobile</h1>
+<p>Navegue pelas telas reais do app atual. Use o mapa do app para saltar entre elas.</p>
+</div>
+
+<div class="phone" id="phone">
+<div class="app">
+
+<!-- 1 LOGIN -->
+<section class="screen active" id="s-login">
+<div style="text-align:center;margin-top:8px">
+<div class="eyebrow-c" style="letter-spacing:2.2px">FROTACHECK • BIO INSTINTO</div>
+<div class="shield">🛡</div>
+</div>
+<h2 class="title" style="text-align:center;margin-top:18px">Bem-vindo de volta</h2>
+<p class="sub" style="text-align:center">Acesse sua conta para iniciar sua jornada</p>
+<div style="margin-top:22px">
+<div class="field">
+<label for="lg-user">Usuário</label>
+<div class="inp-wrap">
+<svg class="inp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+<input id="lg-user" class="inp mono" value="carlos.silva">
+</div>
+</div>
+<div class="field">
+<label for="lg-pass">Senha</label>
+<div class="inp-wrap">
+<svg class="inp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+<input id="lg-pass" class="inp mono" type="password" autocomplete="current-password" placeholder="Sua senha">
+<button class="inp-eye" id="eye" type="button" aria-label="Mostrar senha">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+</div>
+<div class="row" style="margin-top:6px">
+<span class="helper">Use a senha fornecida pelo gestor.</span>
+<button class="link-c" type="button" id="forgot">Esqueceu senha?</button>
+</div>
+<div id="lg-err" class="helper" style="display:none;color:var(--red);margin-top:6px" role="alert" aria-live="polite"></div>
+</div>
+<button class="btn btn-primary mt12" id="btn-login">Entrar</button>
+<p class="caption" style="text-align:center;margin-top:10px;color:#8FA6C9">Ao entrar, o checklist do seu veículo abre automaticamente.</p>
+<div class="grid2 mt12">
+<button class="btn btn-ghost btn-sm" style="width:100%;height:36px;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)">entrar como motorista</button>
+<button class="btn btn-ghost btn-sm" id="btn-gestor" style="width:100%;height:36px;color:var(--muted)">entrar como gestor</button>
+</div>
+<p class="caption" style="text-align:center;margin-top:14px">Demonstração: <b class="mono">carlos.silva</b> / <b class="mono">Bio@2024</b> · gestor: <b class="mono">admin</b> / <b class="mono">Admin@2024</b></p>
+<p class="caption" style="text-align:center;margin-top:8px">Ainda não tem conta? Fale com o administrador</p>
+</div>
+</section>
+
+<!-- 2 HOME -->
+<section class="screen" id="s-home">
+<div class="hdr">
+<div class="logo">Frota<span>Check</span></div>
+<button class="chip-cut" type="button" id="plate-chip">CPG3164 ▾</button>
+</div>
+<div class="seg" id="demo-seg" style="margin-bottom:4px">
+<button class="on" data-state="sync">sincronizado</button>
+<button data-state="send">enviando</button>
+<button data-state="wait">aguardando login</button>
+<button data-state="fail">falhas</button>
+</div>
+<div class="caption" style="margin-bottom:10px">o chip usa a última tentativa real, não o NetInfo</div>
+<button class="status-strip" id="strip" type="button">
+<div class="row"><span id="strip-chip"></span><span class="caption" id="strip-caret">▾</span></div>
+</button>
+<div id="queue" style="display:none;margin-bottom:10px">
+<div class="card" id="queue-card">
+<div class="row"><span class="label-cap">Fila de sincronização</span><span class="pill p-grey" id="queue-count">2 jobs</span></div>
+<p class="caption">Jobs de checklist aguardando envio ao servidor.</p>
+<div id="queue-body"></div>
+</div>
+</div>
+<p class="title mt8" style="font-size:22px">Olá, Carlos</p>
+<p class="sub">Motorista • carlos.silva</p>
+<div class="card mt12">
+<div class="row">
+<div><div class="label-cap">Veículo atual</div><div class="big mono" style="margin-top:4px">CPG3164</div><div class="caption">Volvo FH 540</div></div>
+<span class="pill p-green">Liberado</span>
+</div>
+<div class="row-l mt12" style="flex-wrap:wrap">
+<span class="pill p-green">Liberado</span>
+<span class="pill p-cyan">6 pneus</span>
+<span class="pill p-grey">150.000 km</span>
+</div>
+</div>
+<button class="btn btn-primary" id="btn-start-check">Iniciar checklist (13 fotos)</button>
+<p class="caption" style="text-align:center;margin:8px 0 14px">Cada foto é gravada no aparelho antes do envio.</p>
+<div class="row" style="margin-bottom:8px"><span class="label-cap">Últimos checklists</span><span class="caption">2 registros</span></div>
+<div class="card" style="padding:12px">
+<div class="recline"><span class="mono" style="flex:1">CPG3164</span><span class="caption" style="flex:1">ontem 06:41</span><span class="pill p-green">OS-20261109-3311</span></div>
+<div class="recline"><span class="mono" style="flex:1">CPG3164</span><span class="caption" style="flex:1">08/11 06:20</span><span class="pill p-green">OS-20261108-2204</span></div>
+</div>
+<div style="text-align:center;margin-top:16px">
+<button class="link-c" style="color:var(--red)" id="btn-logout">Sair da conta</button>
+</div>
+<div style="text-align:center;margin-top:10px">
+<button class="link-c" style="color:var(--muted);font-size:11px" id="go-pipe">pipeline de imagem</button>
+</div>
+</section>
+
+<!-- 2.5 ABERTURA DO CHECKLIST -->
+<section class="screen" id="s-abertura">
+<div class="hdr">
+<button class="link-c" data-go="home">← Voltar</button>
+<span class="chip-cut">CPG3164</span>
+</div>
+<div class="seg" id="demo-abertura-seg" style="margin-bottom:8px">
+<button class="on" data-cat="online">catálogo atualizado</button>
+<button data-cat="offline">catálogo offline</button>
+</div>
+<div class="card" style="text-align:center;padding:18px 14px">
+<div class="eyebrow-c">Abertura de checklist</div>
+<div class="big mono" style="font-size:32px;margin:8px 0 4px">CPG3164</div>
+<p class="caption" style="font-size:13px;color:#cfe0f5">Caminhão Truck • 2018 • 6 pneus</p>
+<div style="margin-top:12px">
+<span class="pill p-turq" id="abertura-badge">13 FOTOS</span>
+</div>
+</div>
+<div id="card-stale" class="card" style="border-color:var(--amber);background:rgba(255,180,0,.08);display:none">
+<div class="label-cap" style="color:var(--amber)">CATÁLOGO DESATUALIZADO</div>
+<p class="caption" style="color:#fff;margin-top:6px">Sem conexão. O checklist será marcado como <span class="mono" style="color:var(--amber)">fleet_data_stale</span> e o gestor verá a divergência.</p>
+<div class="caption mono mt8" style="color:var(--muted)">cached_catalog_rev: 20261108.01 • hash: a7f8…e4</div>
+</div>
+<div class="card mt12">
+<div class="field" style="margin-bottom:4px">
+<label for="km-inicial-input">KM INICIAL (PAINEL)</label>
+<div class="inp-wrap">
+<input id="km-inicial-input" class="inp mono" style="padding-left:14px" placeholder="187430" value="187430">
+</div>
+<div class="helper">Digite o número que aparece no painel. A foto é a prova; o número é sua declaração.</div>
+</div>
+</div>
+<button class="btn btn-primary mt12" id="btn-start-capture">INICIAR CAPTURA</button>
+<p class="caption" style="text-align:center;margin-top:8px">A foto 1 registrará o odômetro em alta resolução (1600px).</p>
+</section>
+
+<!-- 3 CHECKLIST -->
+<section class="screen" id="s-check" style="padding:0;display:flex;flex-direction:column">
+<header style="flex:0 0 auto;padding:44px 16px 10px;border-bottom:1px solid #2a3a52;background:#0f172a">
+<div class="row" style="align-items:flex-start">
+<div>
+<div style="display:flex;align-items:center;gap:6px;color:#fff;font-weight:700;font-size:15px"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#38bdf8"/></svg>FrotaCheck</div>
+<div style="font-size:9px;color:#8FA6C9;letter-spacing:1px;margin-top:2px">BIO INSTINTO · CHECKLIST MOTORISTA</div>
+</div>
+<div style="position:relative">
+<button type="button" id="chk-plate" style="background:#1a2436;border:1px solid #2a3a52;border-radius:999px;padding:8px 12px;color:#38bdf8;font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:13px;cursor:pointer">CPG3164 ▼</button>
+<div id="chk-dd" style="display:none;position:absolute;right:0;top:40px;width:200px;max-height:260px;overflow-y:auto;background:#1a2436;border:1px solid #2a3a52;border-radius:14px;z-index:30;padding:6px"></div>
+</div>
+</div>
+<button type="button" class="btn btn-ghost btn-sm" data-go="home" style="margin-top:8px;height:34px;width:auto;color:#8FA6C9">INÍCIO</button>
+</header>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:14px 16px 90px;scroll-behavior:smooth" id="chk-scroll">
+<div style="background:#1a2436;border:1px solid #2a3a52;border-radius:14px;padding:12px;margin-bottom:14px">
+<div class="row"><span id="chk-prog-title" style="color:#fff;font-weight:700;font-size:13px;letter-spacing:.8px">PROGRESSO: 0/13</span><span style="font-size:10px;color:#8FA6C9" id="chk-req">Pneus 0/6</span></div>
+<div style="position:relative;height:4px;background:#2a3a52;border-radius:2px;margin-top:10px"><i id="chk-bar" style="position:absolute;left:0;top:0;bottom:0;width:0;background:#22c55e;border-radius:2px;transition:width .3s"></i><b id="chk-dot" style="position:absolute;top:-3px;width:10px;height:10px;border-radius:50%;background:#22c55e;left:0;transition:left .3s"></b></div>
+<div style="margin-top:8px;font-size:10px;color:#8FA6C9">Fase atual: <b id="chk-phase-label" style="color:#38bdf8">Fase: Abertura</b></div>
+<div class="row-l mt8" style="gap:6px">
+<span style="font-size:10px;color:#8FA6C9">demo:</span>
+<button type="button" class="chk-demo" data-demo="0">0/13</button>
+<button type="button" class="chk-demo" data-demo="6">6/13</button>
+<button type="button" class="chk-demo" data-demo="13">13/13</button>
+</div>
+</div>
+<div class="phase-hd" style="font-size:10px;letter-spacing:1px;color:#38bdf8;font-weight:800;margin:14px 0 6px">FASE ABERTURA</div>
+<div style="font-size:11px;font-weight:700;color:#fff;margin-bottom:8px">FOTO OBRIGATÓRIA · painel com KM de abertura (1600px)</div>
+<div id="slots-abertura"></div>
+<div class="phase-hd" style="font-size:10px;letter-spacing:1px;color:#38bdf8;font-weight:800;margin:16px 0 6px">FASE EXTERIOR</div>
+<div style="font-size:11px;font-weight:700;color:#fff;margin-bottom:8px">4 fotos · obrigatórias</div>
+<div id="slots-exterior"></div>
+<div class="phase-hd" style="font-size:10px;letter-spacing:1px;color:#38bdf8;font-weight:800;margin:16px 0 6px">FASE PNEUS</div>
+<div style="font-size:11px;font-weight:700;color:#fff;margin-bottom:8px">6 fotos · uma por posição</div>
+<div id="slots-pneus"></div>
+<div class="phase-hd" style="font-size:10px;letter-spacing:1px;color:#38bdf8;font-weight:800;margin:16px 0 6px">FASE INTERIOR</div>
+<div style="font-size:11px;font-weight:700;color:#fff;margin-bottom:8px">1 foto · cabine</div>
+<div id="slots-interior"></div>
+<div class="phase-hd" style="font-size:10px;letter-spacing:1px;color:#ea580c;font-weight:800;margin:16px 0 6px">FASE FECHAMENTO</div>
+<div style="font-size:11px;font-weight:700;color:#fff;margin-bottom:8px">Foto do painel · fecha o bracketing de KM</div>
+<div id="slots-fechamento"></div>
+<div class="row" style="margin:14px 0 8px"><span style="font-size:12px;font-weight:700;color:#fff;letter-spacing:.8px">VERIFICAÇÃO DE ITENS — 21 LUZES</span><span class="mono" style="font-size:11px;color:#8FA6C9" id="chk-lights-count">0/21</span></div>
+<div id="chk-lights" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>
+<div style="font-size:12px;font-weight:700;color:#fff;letter-spacing:.8px;margin:16px 0 8px">FLUIDOS</div>
+<div id="chk-fluids" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+<div id="chk-crit" style="display:none;background:#dc2626;border-radius:14px;padding:12px;margin-top:10px;color:#fff">
+<div style="font-weight:800;font-size:13px">SULCO CRÍTICO · P03</div>
+<div style="font-size:12px;margin-top:4px">Abaixo do mínimo legal de 1,6 mm. O veículo não pode ser liberado com esta condição.</div>
+</div>
+<div style="margin-top:10px;text-align:center"><button type="button" class="btn btn-ghost btn-sm" id="chk-sim" style="width:auto;height:34px;color:#8FA6C9">simular sulco crítico</button></div>
+<p style="font-size:10px;color:#8FA6C9;text-align:center;margin:18px 0 0">13 fotos · painel no início e no fim fecha o bracketing de KM · uma foto por posição de pneu</p>
+</div>
+<footer style="flex:0 0 auto;background:#1a2436;border-top:1px solid #2a3a52;padding:12px 16px;display:flex;align-items:center;gap:10px">
+<span id="chk-foot" style="font-size:11px;color:#8FA6C9;flex:0 0 auto;line-height:1.4">Fotos 0/13<br>Pneus 0/6</span>
+<button type="button" class="btn btn-orange" id="chk-next" style="flex:1;height:52px;border-radius:12px;clip-path:none;font-size:13px;text-transform:none;letter-spacing:0;color:#fff;background:#ea580c">Continuar para Validação →</button>
+</footer>
+</section>
+
+<!-- 3.5 FECHAMENTO -->
+<section class="screen" id="s-fechamento">
+<div class="hdr">
+<button class="link-c" data-go="check">← Checklist</button>
+<span class="chip-cut">CPG3164</span>
+</div>
+<div class="seg" id="demo-fechamento-seg" style="margin-bottom:8px">
+<button class="on" data-fmode="valido">válido</button>
+<button data-fmode="menor">menor que inicial</button>
+<button data-fmode="sem_km">sem KM inicial</button>
+</div>
+<div class="card" id="card-km-ini-fechamento">
+<div class="row">
+<div>
+<div class="label-cap">KM INICIAL (abertura)</div>
+<div class="big mono" id="fech-km-ini-val" style="margin-top:4px">187.430</div>
+</div>
+<span class="pill p-green" id="fech-km-ini-badge">CAPTURADO</span>
+</div>
+</div>
+<div class="card">
+<div class="field" style="margin-bottom:2px">
+<label for="fech-km-final-input">KM FINAL (PAINEL)</label>
+<div class="inp-wrap">
+<input id="fech-km-final-input" class="inp mono" style="padding-left:14px" value="187512" inputmode="numeric" autocomplete="off">
+</div>
+<div class="helper">Digite o valor do odômetro no momento da chegada.</div>
+<div id="fech-km-err" class="helper" style="display:none;color:var(--red);margin-top:4px" role="alert" aria-live="polite"></div>
+</div>
+</div>
+<div id="fech-state-box"></div>
+<button class="btn btn-primary mt12" id="btn-finalizar-fechamento">FINALIZAR CHECKLIST</button>
+<p class="caption" style="text-align:center;margin-top:8px">Gera a OS e prepara o pacote assinado para envio.</p>
+</section>
+
+<!-- 4 SUCESSO -->
+<section class="screen" id="s-success">
+<div style="text-align:center;margin-top:12px">
+<div class="big-check"></div>
+<div class="big" style="font-size:24px">VEÍCULO LIBERADO</div>
+<p class="sub">CPG3164 • hoje, 06:41</p>
+</div>
+<div class="card mt16">
+<div class="label-cap">Ordem de serviço</div>
+<div class="mono" style="font-size:22px;font-weight:800;color:var(--accent);margin:6px 0">OS-20261111-7714</div>
+<div class="recline"><span class="caption" style="flex:1">Motorista</span><span>Carlos Silva</span></div>
+<div class="recline"><span class="caption" style="flex:1">Fotos</span><span class="pill p-green">13/13</span></div>
+<div class="recline"><span class="caption" style="flex:1">KM inicial</span><span class="mono">187.430</span></div>
+<div class="recline"><span class="caption" style="flex:1">KM final</span><span class="mono">187.512</span></div>
+<div class="recline"><span class="caption" style="flex:1">Distância</span><span class="mono" style="color:var(--accent);font-weight:700">82 km</span></div>
+</div>
+<div class="card" style="border-color:var(--amber)">
+<div class="row-l"><span class="hourglass"></span><span class="label-cap" style="color:var(--amber)">Aguardando envio</span></div>
+<p class="title mt8" style="font-size:16px">Aguardando envio</p>
+<div class="recline"><span style="flex:1">Job enfileirado</span><span class="caption">tentativa 1 de 10</span></div>
+<div class="recline"><span style="flex:1">Próxima tentativa em</span><span class="mono" id="countdown" style="color:var(--amber)">6s</span></div>
+<p class="caption mt8">Fotos preservadas em disco até confirmação do servidor.</p>
+</div>
+<div class="grid4 mt12" id="success-thumbs"></div>
+<div class="mt16" style="display:flex;flex-direction:column;gap:10px">
+<button class="btn btn-primary" id="btn-new">Novo checklist</button>
+<button class="btn btn-ghost" id="btn-see-queue">Ver fila de envio</button>
+</div>
+</section>
+
+<!-- 5 FALHAS -->
+<section class="screen" id="s-fail">
+<div class="hdr">
+<div><div class="title" style="font-size:20px">Envios com falha</div><div class="caption">Jobs que esgotaram as tentativas</div></div>
+<button class="link-c" data-go="home">Voltar</button>
+</div>
+<div class="card">
+<div class="label-cap">Espaço usado no aparelho</div>
+<div class="big" style="color:var(--amber);margin-top:6px" id="disk-val">18,4 MB</div>
+<div class="caption" id="disk-sub">13 checklists em disco</div>
+<div class="thin mt8"><i id="disk-bar" style="width:62%"></i></div>
+<div class="row mt8"><span class="caption">de 30 MB de cota</span><span class="pill p-grey">do índice • 3 ms</span></div>
+</div>
+<div id="fail-list"></div>
+<div id="fail-empty" class="empty-line" style="display:none">Nenhum envio com falha. Tudo sincronizado.</div>
+<div class="caption" id="ledger-foot" style="display:none;margin-top:8px;text-align:center"></div>
+</section>
+
+<!-- 6 PIPELINE -->
+<section class="screen" id="s-pipe">
+<div class="hdr">
+<div><div class="title" style="font-size:20px">Pipeline de imagem</div><div class="caption">Compressão antes do envio</div></div>
+<button class="link-c" data-go="home">Voltar</button>
+</div>
+<div class="grid2">
+<div class="card" style="border-color:var(--red)">
+<div class="label-cap">Sem compressão</div>
+<span class="pill p-red mt8">Inviável</span>
+<div class="big mt8" style="font-size:22px">1,42 MB</div>
+<div class="caption">por checklist</div>
+<p class="caption mt8">7 fotos originais da câmera</p>
+<p class="caption">Upload em 3G: 38 s</p>
+<div class="bar mt8" style="background:#2a0c10"><i style="width:100%;background:var(--red);box-shadow:none"></i></div>
+</div>
+<div class="card" style="border-color:var(--green)">
+<div class="label-cap">Com compressão</div>
+<span class="pill p-green mt8">3× menor</span>
+<div class="big mt8" style="font-size:22px">0,48 MB</div>
+<div class="caption">por checklist</div>
+<p class="caption mt8">Painel: 1600px • q0.85 — 190 KB (prova de KM e luzes)</p>
+<p class="caption">Demais 6 fotos: 1280px • q0.7 — 72 KB cada</p>
+<p class="caption">Upload em 3G: 13 s</p>
+<div class="bar mt8" style="height:4px"><i style="width:34%"></i></div>
+</div>
+</div>
+<div class="card mt12">
+<div class="label-cap">Por que o painel tem perfil próprio</div>
+<p class="caption mt8" style="font-size:13px;color:#cfe0f5">A 1280px o odômetro pode ficar ilegível como prova. O painel sobe com resolução maior; as outras seis fotos seguem o perfil padrão.</p>
+</div>
+<button class="btn btn-ghost mt8" id="btn-apply-pipe">Aplicar compressão</button>
+</section>
