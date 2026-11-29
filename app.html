@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrotaCheck Bio Instinto</title>
+<meta name="description" content="Simulador do app de checklist de frota FrotaCheck Bio Instinto — 14 correções aplicadas sobre o app original.">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app5.css">
+<link rel="stylesheet" href="app6.css">
+</head>
+<body>
+<!--
+  O markup das 14 telas está dividido em body1.html e body2.html para caber no
+  limite de escrita da API do GitHub. Este loader monta os dois trechos na ordem
+  e só então carrega o JavaScript. Não precisa de build nem de servidor especial.
+-->
+<div id="fc-root"></div>
+<script>
+(function () {
+  var root = document.getElementById('fc-root')
+  var partes = ['body1.html', 'body2.html']
+  var scripts = ['app1a.js', 'app1b.js', 'app2a.js', 'app2b.js', 'app3a.js', 'app3b.js', 'app4.js']
+
+  function texto(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('Falha ao carregar ' + url + ' (' + r.status + ')')
+      return r.text()
+    })
+  }
+
+  function script(src) {
+    return new Promise(function (ok, falhou) {
+      var s = document.createElement('script')
+      s.src = src
+      s.onload = ok
+      s.onerror = function () { falhou(new Error('Falha ao carregar ' + src)) }
+      document.body.appendChild(s)
+    })
+  }
+
+  texto(partes[0])
+    .then(function (a) {
+      root.insertAdjacentHTML('beforeend', a)
+      return texto(partes[1])
+    })
+    .then(function (b) {
+      root.insertAdjacentHTML('beforeend', b)
+      return scripts.reduce(function (p, src) {
+        return p.then(function () { return script(src) })
+      }, Promise.resolve())
+    })
+    .catch(function (e) {
+      root.innerHTML =
+        '<div style="padding:24px;font-family:system-ui,sans-serif;color:#fff;background:#0f172a;min-height:100vh">' +
+        '<h1 style="font-size:18px">Não foi possível carregar o app</h1>' +
+        '<p style="font-size:13px;color:#8fa6c9">' + e.message + '</p>' +
+        '<p style="font-size:13px;color:#8fa6c9">Sirva a pasta por HTTP: <code>python3 -m http.server 8000</code> e abra /app.html</p>' +
+        '</div>'
+    })
+})()
+</script>
+</body>
+</html>
