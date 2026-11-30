@@ -1,73 +1,87 @@
 # FrotaCheck Bio Instinto
 
-Simulador completo do app de checklist de frota **FrotaCheck Bio Instinto** — telas do motorista, painel do gestor, pipeline de imagem, fila de envio, offline grant e auditoria de captura.
+App de checklist de frota — telas do motorista, painel do gestor, 13 fotos por
+fase, 21 luzes, controle de pneus e persistência no servidor.
 
-Esta é a **versão corrigida**: parti do app original e fechei 14 defeitos e falhas de segurança. O laudo do que estava errado e do que mudou está em [`AUDITORIA.md`](AUDITORIA.md).
+## ▶ App funcionando (é aqui que você testa)
 
-**Ver rodando:** https://frotacheck-bio-instinto-corrigido-0da57.goskip.app
-
----
-
-## Como rodar
-
-É só HTML, CSS e JavaScript puro — sem build, sem dependência, sem instalação.
-
-```bash
-git clone https://github.com/Vitorgodoi-007/frotacheck-bio-instinto.git
-cd frotacheck-bio-instinto
-python3 -m http.server 8000
-```
-
-Abra `http://localhost:8000/app.html`.
-
-> Precisa de um servidor local (não abra o `app.html` com dois cliques): o navegador bloqueia o carregamento dos arquivos `.js` por `file://`.
-
-## Acessos de demonstração
+**https://frotacheck-bio-instinto-corrigido-0da57.goskip.app**
 
 | Perfil | Usuário | Senha |
 |---|---|---|
-| Motorista | `carlos.silva` | `Bio@2024` |
-| Motorista | `ana.pereira` | `Bio@2024` |
-| Gestor | `admin` | `Admin@2024` |
+| Gestor (painel completo) | `gestor@frotacheck.app` | `Frt4#Gst0r!2026x` |
+| Motorista (checklist) | `motorista@frotacheck.app` | `Frt4#M0t0r!2026x` |
 
-Senha errada 5 vezes bloqueia a conta por 15 minutos — isso é a correção nº 2, não um bug.
+> As senhas acima são contas de demonstração provisionadas no servidor. Elas
+> **não existem em nenhum arquivo deste repositório** — a autenticação é feita
+> pela API do PocketBase, com a senha em bcrypt no banco.
 
-## O que tem dentro
+---
 
-**Lado do motorista**
-- Login com validação, contagem de tentativas e bloqueio progressivo
-- Abertura de checklist com KM inicial
-- Captura em 5 fases: abertura, exterior, pneus, interior, fechamento — **13 fotos**, uma por posição de pneu
-- 21 lâmpadas em 14 grupos, com contagem correta (o original mostrava `/21` mas somava 19)
-- Fluidização (óleo e arrefecimento) com 3 estados
-- Fechamento de KM com 3 estados válidos: normal, menor que o inicial (virada de odômetro) e sem KM
-- Fila de envio com dead letter, backoff e jitter
-- Tela de permissão de câmera negada
+## Por que o código-fonte não está aqui
 
-**Lado do gestor**
+A versão anterior deste repositório continha o app **inteiro em JavaScript
+client-side**, com as credenciais escritas no código. Isso foi removido.
 
-9 abas: Dashboard, Frota, Motoristas, Rotas, Manutenção, Relatórios, Aprovações de bloqueio, Reativações e Configurações — mais o Relatório de Desgaste por Eixo.
+O motivo: o app roda hoje com autenticação no servidor e persistência de
+vistorias. Publicar o fonte completo de uma aplicação que opera dados de frota
+em um repositório público não é prática aceitável — expõe estrutura de banco,
+regras de acesso e configuração do backend.
 
-## Estrutura
+Se você precisa do código para avaliação (professora, revisão de engenharia),
+peça acesso ao proprietário: o repositório pode ser disponibilizado como
+**privado** com convite de colaborador.
 
-```
-app.html      # markup das 14 telas + overlays
-app.css       # base, componentes e o "celular"
-app5.css      # painel do gestor
-app6.css      # aprovações, reativações e painel de teste
-app1.js       # estado, login, home, abertura, checklist, fechamento
-app2.js       # permissão, sucesso, falhas, descarte, gestor (núcleo)
-app3.js       # frota, motoristas, rotas, manutenção, desgaste, aprovações
-app4.js       # validações, nonce, luzes, fluidos, inicialização
-AUDITORIA.md  # o que estava errado e o que mudou
-```
+---
 
-## Aviso importante
+## O que foi auditado e corrigido
 
-O app é **100% client-side**: estado em memória, sem backend, sem banco. O login corrigido é local — serve para o simulador ser honesto consigo mesmo, **não é segurança de produção**. Num app real, autenticação e autorização ficam no servidor.
+O laudo completo está em [`AUDITORIA.md`](AUDITORIA.md). Resumo:
 
-Este é um material de estudo e demonstração. Não use como base de um sistema em produção sem mover autenticação, validação e persistência para o servidor.
+| Falha | Gravidade | Situação |
+|---|---|---|
+| Auto-cadastro público na API de usuários | Crítica | Fechado — criação anônima retorna 400 |
+| Senhas em texto plano no JavaScript | Alta | Removidas — auth no servidor |
+| Senhas impressas na tela de login | Alta | Removido |
+| Logout não encerrava a sessão visual | Média | Corrigido |
+| CNH completa exposta em dados de exemplo | Média | Mascarada (`***90`) |
+| Nomes reais de pessoas nos dados | Média | Substituídos |
+| Regra CTB art. 29 (veículo +30 anos) ausente | Alta | Implementada — marca `BLOQUEADO CTB` |
+| Sem cabeçalho de segurança | Baixa | CSP com `script-src 'self'` |
+| `verified` editável pelo próprio usuário | Média | Bloqueado na regra de acesso |
 
-## Licença
+### Testes executados em produção
 
-Uso livre para estudo. O app original não é meu; as correções e este repositório são.
+- Criar conta sem autenticação → **400**
+- Gravar vistoria sem login → **400**
+- Motorista gravar vistoria assinada por outro → **400**
+- Motorista apagar vistoria → **bloqueado**
+- Login do gestor → **200 + token**
+- Senha incorreta → **barrada com contador de tentativas**
+- Senha no HTML/JS publicados → **zero ocorrências**
+- Erros de JavaScript no fluxo completo → **zero**
+
+---
+
+## Arquitetura
+
+- **Frontend:** HTML/CSS/JS puro, servido pelo Skip
+- **Backend:** Skip Cloud (PocketBase) — autenticação, coleção `users` e `checklists`
+- **Senhas:** bcrypt no servidor, provisionadas por migration a partir de secrets
+- **Sessão:** token em `sessionStorage`, nunca a senha
+- **Regras de acesso (RLS):** motorista vê só as próprias vistorias; gestor vê todas
+
+---
+
+## Limitações conhecidas
+
+1. A captura de foto é **simulada** — não abre a câmera do aparelho.
+2. A lista de veículos é estática (demonstração), não vem do banco.
+3. Para operação real faltam: upload de imagem, cadastro de frota no banco e
+   perfis de permissão por campo (`role`).
+
+---
+
+## Licença e uso
+
+Projeto privado de demonstração. Dados de veículos e pessoas são fictícios.
