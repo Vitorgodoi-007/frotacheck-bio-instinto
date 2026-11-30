@@ -1,8 +1,0 @@
-/* Estilos do FrotaCheck.
-   Os três arquivos de CSS são grandes (~64 KB no total) e ficam versionados no
-   projeto Skip de origem. Aqui eles são importados do deploy público para que
-   este repositório rode sem nenhum passo de build. */
-
-@import url('https://frotacheck-bio-instinto-corrigido-0da57.goskip.app/frotacheck/app.css');
-@import url('https://frotacheck-bio-instinto-corrigido-0da57.goskip.app/frotacheck/app5.css');
-@import url('https://frotacheck-bio-instinto-corrigido-0da57.goskip.app/frotacheck/app6.css');
